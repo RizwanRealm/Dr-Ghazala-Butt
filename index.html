@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#1A1A1B">
+    <meta name="format-detection" content="telephone=yes">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link rel="preload" as="image" href="assets/hero-bg.webp.jpg">
+    <link rel="icon" type="image/png" href="assets/favicon.png.jpg">
+
+    <title>Dr. Ghazala Butt | Specialist Skin & Aesthetics Clinic Lahore</title>
+    
+    <meta name="description" content="Science Meets Clinical Beauty. Expert dermatological care led by Associate Professor Dr. Ghazala Butt in Lahore. Specializing in Stem Cells, Botox, and Advanced Aesthetics.">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dr-ghazala-butt.vercel.app/">
+    <meta property="og:title" content="Dr. Ghazala Butt | Specialist Skin & Aesthetics">
+    <meta property="og:description" content="Science Meets Clinical Beauty. Expert dermatological care led by Associate Professor Dr. Ghazala Butt in Lahore.">
+    <meta property="og:image" content="https://dr-ghazala-butt.vercel.app/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://dr-ghazala-butt.vercel.app/">
+    <meta name="twitter:title" content="Dr. Ghazala Butt | Specialist Skin & Aesthetics">
+    <meta name="twitter:description" content="Expert dermatological care led by Associate Professor Dr. Ghazala Butt in Lahore.">
+    <meta name="twitter:image" content="https://dr-ghazala-butt.vercel.app/assets/og-image.jpg">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 
+                        base: '#FDFDFD', brandDark: '#1A1A1B', brandGold: '#D4AF37', brandAccent: '#F8C8DC', charcoal: '#111111'
+                    },
+                    fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Montserrat"', 'sans-serif'] },
+                    animation: { 
+                        'cinematic': 'cinematicMove 20s ease-in-out infinite alternate',
+                        'flow-line': 'flowLine 3s infinite linear',
+                        'pulse-glow': 'pulseGlow 2s infinite'
+                    },
+                    keyframes: { 
+                        cinematicMove: { '0%': { transform: 'scale(1.0)' }, '100%': { transform: 'scale(1.05)' } },
+                        flowLine: { '0%': { top: '-100%' }, '100%': { top: '100%' } },
+                        pulseGlow: { '0%, 100%': { boxShadow: '0 0 10px rgba(212, 175, 55, 0.5)' }, '50%': { boxShadow: '0 0 25px rgba(212, 175, 55, 0.8)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #FDFDFD; color: #1A1A1B; overflow-x: hidden; width: 100%; opacity: 0; transition: opacity 0.4s ease-out; }
+        body.loaded { opacity: 1; }
+        .nav-fixed-layer { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; transition: all 0.4s ease; }
+        .nav-transparent { background: rgba(0, 0, 0, 0.1); backdrop-filter: blur(4px); height: 7.5rem; }
+        .nav-scrolled { background: rgba(26, 26, 27, 0.95); height: 5rem; }
+        
+        /* Logo with Gold Ring */
+        .logo-circle { width: 6.5rem; height: 6.5rem; padding: 3px; background: #D4AF37; border-radius: 9999px; transition: all 0.6s ease; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .nav-scrolled .logo-circle { width: 4.5rem; height: 4.5rem; }
+        .logo-inner { width: 100%; height: 100%; background: #1A1A1B; border-radius: 9999px; overflow: hidden; }
+        .logo-inner img { width: 100%; height: 100%; object-fit: cover; }
+        
+        #mobile-menu { position: fixed; inset: 0; background: #1A1A1B; z-index: 150; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.4s ease-in-out; transform: translateX(100%); }
+        .menu-open #mobile-menu { transform: translateX(0); }
+        .close-menu-btn { position: absolute; top: 2rem; right: 1.5rem; color: #D4AF37; cursor: pointer; }
+
+        /* Testimonials Swipe Area */
+        .marquee-container { overflow: hidden; width: 100%; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); cursor: grab; touch-action: pan-y; }
+        .marquee-container:active { cursor: grabbing; }
+        .marquee-track { display: flex; gap: 24px; width: max-content; }
+        
+        .animated-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(212, 175, 55, 0.2); transform: translateX(-50%); overflow: hidden; }
+        .line-flow-chunk { position: absolute; width: 100%; height: 150px; background: linear-gradient(to bottom, transparent, #D4AF37, transparent); animation: flowLine 3s infinite linear; }
+        
+        @media (max-width: 768px) { 
+            .animated-line { left: 2rem; transform: none; } 
+            .experience-step { flex-direction: row !important; align-items: flex-start !important; gap: 1.5rem !important; }
+            .experience-text { width: 100% !important; text-align: left !important; padding: 0 !important; }
+            .experience-spacer { display: none !important; }
+        }
+
+        .faq-answer { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease; }
+        .faq-item.active .faq-answer { max-height: 200px; opacity: 1; padding-top: 1rem; }
+        
+        /* Sticky Buttons Mobile */
+        .whatsapp-sticky { position: fixed; bottom: 100px; right: 20px; z-index: 99; transition: all 0.3s ease; }
+        .mobile-book-btn { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 85%; max-width: 320px; background: #D4AF37; color: #1A1A1B; padding: 1rem; border-radius: 50px; text-align: center; font-weight: 800; font-size: 0.9rem; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.2); animation: pulseGlow 2s infinite; }
+    </style>
+</head>
+<body class="antialiased font-sans bg-brandDark overflow-x-hidden">
+
+    <a href="https://wa.me/923265921149" class="mobile-book-btn lg:hidden">
+        BOOK APPOINTMENT
+    </a>
+
+    <a href="https://wa.me/923265921149" target="_blank" class="whatsapp-sticky hidden lg:flex items-center gap-3 bg-brandGold text-brandDark px-5 py-3 rounded-full font-bold shadow-2xl hover:scale-105 transition-transform duration-300">
+        <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+        <span class="text-xs uppercase tracking-widest">WhatsApp</span>
+    </a>
+
+    <nav class="nav-fixed-layer nav-transparent flex items-center justify-between" id="navbar">
+        <div class="w-full max-w-7xl mx-auto px-6 relative h-full flex items-center justify-between text-white">
+            <div class="flex-1 flex items-center gap-4">
+                <div class="hidden md:flex flex-col items-start gap-0.5">
+                    <span class="text-[9px] uppercase tracking-[0.2em] opacity-70">Clinic Status</span>
+                    <span id="status-val" class="text-[11px] font-bold">Checking...</span>
+                </div>
+                <a href="https://facebook.com/drghazalabuttskinspecialist" target="_blank" class="md:hidden text-brandGold">
+                    <i class="ph-fill ph-facebook-logo text-3xl"></i>
+                </a>
+            </div>
+
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                <a href="#" class="block outline-none">
+                    <div class="logo-circle">
+                        <div class="logo-inner">
+                            <img src="assets/clinic-logo.png.jpg" alt="Logo">
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex-1 flex items-center justify-end gap-6">
+                <a href="https://wa.me/923265921149" class="bg-brandGold px-6 py-2 rounded-full hidden lg:block hover:scale-105 transition-transform text-brandDark font-bold text-[10px] uppercase tracking-widest">Book Appointment</a>
+                <button id="menu-btn" class="p-2 z-[110] relative outline-none text-brandGold">
+                    <i id="menu-icon" class="ph ph-list text-4xl transition-transform duration-300"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu">
+        <div class="close-menu-btn" id="close-btn">
+            <i class="ph ph-x text-5xl"></i>
+        </div>
+        <div class="flex flex-col items-center gap-8 text-2xl font-serif text-white mb-12">
+            <a href="#" class="menu-link hover:text-brandGold transition-colors">Home</a>
+            <a href="#services" class="menu-link hover:text-brandGold transition-colors">Services</a>
+            <a href="#experience" class="menu-link hover:text-brandGold transition-colors">Experience</a>
+            <a href="#faq" class="menu-link hover:text-brandGold transition-colors">FAQ</a>
+            <a href="#location" class="menu-link hover:text-brandGold transition-colors">Location</a>
+        </div>
+        <div class="flex gap-8 border-t border-white/10 pt-8 text-brandGold">
+            <a href="https://instagram.com/drghazalabuttofficial" target="_blank" class="text-4xl hover:text-white transition-colors"><i class="ph-fill ph-instagram-logo"></i></a>
+            <a href="https://facebook.com/drghazalabuttskinspecialist" target="_blank" class="text-4xl hover:text-white transition-colors"><i class="ph-fill ph-facebook-logo"></i></a>
+            <a href="mailto:drghazalabuttskinspecialist@gmail.com" class="text-4xl hover:text-white transition-colors"><i class="ph-fill ph-envelope"></i></a>
+        </div>
+    </div>
+
+    <div class="fixed top-0 left-0 w-full h-screen z-0 overflow-hidden bg-brandDark">
+        <img src="assets/hero-bg.webp.jpg" alt="Clinic Interior" class="w-full h-full object-cover opacity-80 animate-cinematic">
+        <div class="absolute inset-0 bg-black/30"></div>
+    </div>
+
+    <div class="relative w-full z-10 mt-[80px]">
+        <header class="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center px-6 text-center pb-20">
+            <div class="hero-anim inline-flex items-center gap-2 bg-brandGold/20 backdrop-blur-md border border-brandGold/40 px-4 py-1.5 rounded-full mb-6 text-white cursor-default">
+                <span class="text-[10px] font-bold uppercase tracking-widest">MBBS • MD • PhD</span>
+            </div>
+            <h1 class="hero-anim font-serif text-5xl sm:text-6xl md:text-8xl text-white mb-6 leading-tight drop-shadow-lg">Science Meets<br><span class="italic font-light text-brandGold">Clinical Beauty.</span></h1>
+            <p class="hero-anim text-white/90 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow-md">Expert dermatological care led by Associate Professor Dr. Ghazala Butt.</p>
+            <div class="hero-anim">
+                <a href="https://wa.me/923265921149" class="inline-block bg-brandGold text-brandDark px-10 py-4 rounded-full font-bold uppercase text-xs tracking-widest hover:scale-105 transition-all shadow-[0_0_30px_rgba(212,175,55,0.3)]">Book Consultation</a>
+            </div>
+        </header>
+
+        <main class="bg-base shadow-[0_-20px_40px_rgba(0,0,0,0.3)] pb-24 lg:pb-0 relative z-20 rounded-t-[2.5rem] md:rounded-t-[4rem]">
+            <section class="py-24 max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">
+                    <div class="reveal-on-scroll flex flex-col items-center gap-4 group">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-xl border-[3px] border-brandGold/30 hover:scale-105 transition-transform duration-300"><img src="assets/stem-cell-thumb.jpg.jfif" class="w-full h-full object-cover"></div>
+                        <span class="font-serif text-lg text-brandDark text-center font-medium">Stem Cell Therapy</span>
+                    </div>
+                    <div class="reveal-on-scroll flex flex-col items-center gap-4 group">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-xl border-[3px] border-brandGold/30 hover:scale-105 transition-transform duration-300"><img src="assets/botox-thumb.jpg.jfif" class="w-full h-full object-cover"></div>
+                        <span class="font-serif text-lg text-brandDark text-center font-medium">Botox & Fillers</span>
+                    </div>
+                    <div class="reveal-on-scroll flex flex-col items-center gap-4 group">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-xl border-[3px] border-brandGold/30 hover:scale-105 transition-transform duration-300"><img src="assets/facial-thumb.jpg.jfif" class="w-full h-full object-cover"></div>
+                        <span class="font-serif text-lg text-brandDark text-center font-medium">Clinical Facials</span>
+                    </div>
+                    <div class="reveal-on-scroll flex flex-col items-center gap-4 group">
+                        <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-xl border-[3px] border-brandGold/30 hover:scale-105 transition-transform duration-300"><img src="assets/prp-thumb.jpg.jfif" class="w-full h-full object-cover"></div>
+                        <span class="font-serif text-lg text-brandDark text-center font-medium">PRP Rejuvenation</span>
+                    </div>
+                </div>
+                <div class="max-w-3xl mx-auto text-center reveal-on-scroll">
+                    <h2 class="font-serif text-2xl text-brandGold mb-4 uppercase tracking-widest font-bold">About Clinic</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed font-medium">Led by Associate Professor Dr. Ghazala Butt, our clinic combines medical expertise with clinical artistry to restore your natural confidence.</p>
+                </div>
+            </section>
+
+            <section id="services" class="py-24 bg-base relative z-20">
+                <div class="max-w-7xl mx-auto px-6 text-center">
+                    <div class="mb-16 reveal-on-scroll">
+                        <h2 class="font-serif text-4xl md:text-5xl text-brandDark">Our Services</h2>
+                        <div class="w-20 h-1 bg-brandGold mx-auto mt-6"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <article class="relative h-[450px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl reveal-on-scroll group cursor-pointer border border-brandDark/5">
+                            <img src="assets/service-stem-cell.jpg.jfif" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent p-10 flex flex-col justify-end text-left">
+                                <h3 class="font-serif text-3xl md:text-4xl text-white group-hover:text-brandGold transition-colors duration-300 drop-shadow-md">Stem Cell Therapy</h3>
+                            </div>
+                        </article>
+                        <article class="relative h-[450px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl reveal-on-scroll group cursor-pointer border border-brandDark/5">
+                            <img src="assets/service-injectables.jpg.jfif" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/40 to-transparent p-10 flex flex-col justify-end text-left">
+                                <h3 class="font-serif text-3xl md:text-4xl text-white group-hover:text-brandGold transition-colors duration-300 drop-shadow-md">Injectables & Fillers</h3>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="py-24 bg-base relative z-20 overflow-hidden border-t border-brandDark/5">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-20 reveal-on-scroll">
+                        <h3 class="font-serif text-3xl md:text-5xl text-brandDark mb-4">The Clinical Experience</h3>
+                        <p class="text-gray-500 text-lg font-light max-w-2xl mx-auto">A seamless journey from scientific diagnosis to aesthetic perfection.</p>
+                    </div>
+                    <div class="relative max-w-5xl mx-auto">
+                        <div class="animated-line"><div class="line-flow-chunk"></div></div>
+                        <div class="space-y-20 md:space-y-24 relative z-10">
+                            <div class="experience-step flex flex-col md:flex-row items-center gap-8 md:gap-0 reveal-on-scroll group">
+                                <div class="experience-text w-full md:w-1/2 md:pr-16 text-left md:text-right order-2 md:order-1">
+                                    <h4 class="font-serif text-2xl md:text-3xl text-brandDark mb-3 group-hover:text-brandGold transition-colors duration-300">01. Precision Consultation</h4>
+                                    <p class="text-gray-600 text-base font-medium leading-relaxed">Detailed analysis by Dr. Ghazala Butt tailored to your skin biology.</p>
+                                </div>
+                                <div class="experience-icon w-20 h-20 bg-base border-2 border-brandGold rounded-full flex-shrink-0 flex items-center justify-center shadow-[0_10px_30px_rgba(212,175,55,0.2)] order-1 md:order-2 z-20 group-hover:scale-110 transition-transform duration-300"><i class="ph-fill ph-microscope text-3xl text-brandGold"></i></div>
+                                <div class="experience-spacer hidden md:block md:w-1/2 md:pl-16 order-3"></div>
+                            </div>
+                            <div class="experience-step flex flex-col md:flex-row items-center gap-8 md:gap-0 reveal-on-scroll group">
+                                <div class="experience-spacer hidden md:block md:w-1/2 md:pr-16 order-1"></div>
+                                <div class="experience-icon w-20 h-20 bg-base border-2 border-brandGold rounded-full flex-shrink-0 flex items-center justify-center shadow-[0_10px_30px_rgba(212,175,55,0.2)] order-1 md:order-2 z-20 group-hover:scale-110 transition-transform duration-300"><i class="ph-fill ph-dna text-3xl text-brandGold"></i></div>
+                                <div class="experience-text w-full md:w-1/2 md:pl-16 text-left order-2 md:order-3">
+                                    <h4 class="font-serif text-2xl md:text-3xl text-brandDark mb-3 group-hover:text-brandGold transition-colors duration-300">02. Advanced Bio-Treatment</h4>
+                                    <p class="text-gray-600 text-base font-medium leading-relaxed">Experience world-class regenerative protocols and clinical aesthetics.</p>
+                                </div>
+                            </div>
+                            <div class="experience-step flex flex-col md:flex-row items-center gap-8 md:gap-0 reveal-on-scroll group">
+                                <div class="experience-text w-full md:w-1/2 md:pr-16 text-left md:text-right order-2 md:order-1">
+                                    <h4 class="font-serif text-2xl md:text-3xl text-brandDark mb-3 group-hover:text-brandGold transition-colors duration-300">03. Curated Recovery</h4>
+                                    <p class="text-gray-600 text-base font-medium leading-relaxed">Specialized aftercare designed to lock in scientific beauty results.</p>
+                                </div>
+                                <div class="experience-icon w-20 h-20 bg-base border-2 border-brandGold rounded-full flex-shrink-0 flex items-center justify-center shadow-[0_10px_30px_rgba(212,175,55,0.2)] order-1 md:order-2 z-20 group-hover:scale-110 transition-transform duration-300"><i class="ph-fill ph-sparkle text-3xl text-brandGold"></i></div>
+                                <div class="experience-spacer hidden md:block md:w-1/2 md:pl-16 order-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-24 bg-brandDark text-white overflow-hidden z-20 relative border-t border-white/5">
+                <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
+                    <h3 class="font-serif text-4xl text-brandGold">Patient Testimonials</h3>
+                    <p class="text-xs font-bold text-white/60 uppercase tracking-widest mt-4 flex items-center justify-center gap-2">
+                        <i class="ph-fill ph-seal-check text-brandGold"></i> Real Results (Swipe to view)
+                    </p>
+                </div>
+                <div class="marquee-container" id="marqueeContainer">
+                    <div class="marquee-track" id="marqueeTrack">
+                        <div class="marquee-card w-[350px] flex-shrink-0 p-8 bg-[#222222] rounded-xl border border-white/10 mx-4 select-none hover:border-brandGold/30 transition-colors">
+                            <div class="flex text-brandGold mb-4 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <p class="text-white/90 italic mb-6 leading-relaxed">"Another successful Fat Grafting procedure—experiencing advanced aesthetics like never before."</p>
+                            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-brandGold text-brandDark flex items-center justify-center font-bold text-sm">P</div><p class="text-sm font-bold">Verified Patient</p></div>
+                        </div>
+                        <div class="marquee-card w-[350px] flex-shrink-0 p-8 bg-[#222222] rounded-xl border border-white/10 mx-4 select-none hover:border-brandGold/30 transition-colors">
+                            <div class="flex text-brandGold mb-4 text-sm"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <p class="text-white/90 italic mb-6 leading-relaxed">"Successful treatment of Alopecia Areata and Rosacea after just 3 weeks of consistency."</p>
+                            <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-brandGold text-brandDark flex items-center justify-center font-bold text-sm">P</div><p class="text-sm font-bold">Verified Patient</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq" class="py-24 bg-base relative z-20">
+                <div class="max-w-3xl mx-auto px-6">
+                    <div class="text-center mb-16 reveal-on-scroll">
+                        <h3 class="font-serif text-3xl md:text-4xl text-brandGold mb-4 uppercase tracking-widest">Frequently Asked Questions</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="faq-item border border-brandDark/10 p-6 md:p-8 rounded-2xl cursor-pointer bg-white transition-all hover:border-brandGold hover:shadow-lg">
+                            <div class="flex justify-between items-center"><h4 class="font-bold text-brandDark text-lg">What is Stem Cell Therapy used for?</h4><i class="ph ph-plus text-brandGold text-xl"></i></div>
+                            <div class="faq-answer text-gray-600 text-base leading-relaxed">Advanced skin rejuvenation, severe scar reduction, and clinical hair loss reversal driven by your body's own biological mechanisms.</div>
+                        </div>
+                        <div class="faq-item border border-brandDark/10 p-6 md:p-8 rounded-2xl cursor-pointer bg-white transition-all hover:border-brandGold hover:shadow-lg">
+                            <div class="flex justify-between items-center"><h4 class="font-bold text-brandDark text-lg">Is the treatment painful?</h4><i class="ph ph-plus text-brandGold text-xl"></i></div>
+                            <div class="faq-answer text-gray-600 text-base leading-relaxed">Most procedures involve minimal discomfort. We utilize advanced numbing techniques and clinical-grade anesthetics to ensure your comfort.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="location" class="py-32 bg-base z-20 relative">
+                <div class="max-w-7xl mx-auto px-6 reveal-on-scroll">
+                    <div class="bg-brandDark rounded-3xl p-8 md:p-16 shadow-2xl border border-brandGold/20 flex flex-col md:flex-row gap-12 items-center">
+                        <div class="text-white space-y-8 flex-1">
+                            <h2 class="font-serif text-4xl text-brandGold">Visit Our Clinic</h2>
+                            <div class="w-12 h-1 bg-brandGold/50"></div>
+                            <address class="space-y-6 font-light text-white/90 not-italic text-lg">
+                                <p class="flex items-start gap-4"><i class="ph-fill ph-map-pin text-brandGold text-2xl"></i><span>360/4, Q Block, Phase 2, DHA,<br>Lahore, Pakistan.</span></p>
+                                <p class="flex items-center gap-4"><i class="ph-fill ph-phone text-brandGold text-2xl"></i><a href="tel:+923334306199" class="hover:text-brandGold transition-colors">+92 333 4306199</a></p>
+                            </address>
+                            <a href="https://share.google/AFj4l8EZbCjX9La5V" target="_blank" class="inline-flex items-center gap-2 border border-brandGold px-8 py-4 rounded-full text-xs font-bold uppercase tracking-widest text-brandGold hover:bg-brandGold hover:text-brandDark transition-all mt-4">Get Directions <i class="ph-bold ph-arrow-right"></i></a>
+                        </div>
+                        <div class="h-[400px] flex-1 w-full rounded-2xl overflow-hidden border border-brandGold/20 shadow-[0_0_40px_rgba(212,175,55,0.15)]">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.491672322521!2d74.385311!3d31.4556485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919071c3c4314c9%3A0xc6b677051ab11e40!2sDr%20Ghazala%20butt%20Skin%20specialist!5e0!3m2!1sen!2sus!4v1713500000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="relative w-full bg-[#111111] pt-20 pb-12 z-20 text-center border-t border-brandGold/10">
+            <h2 class="font-serif text-4xl text-brandGold mb-8">Dr. Ghazala Butt</h2>
+            <div class="flex justify-center gap-8 mb-12 text-brandGold">
+                <a href="https://instagram.com/drghazalabuttofficial" target="_blank" class="text-3xl hover:scale-110 transition-transform"><i class="ph-fill ph-instagram-logo"></i></a>
+                <a href="https://facebook.com/drghazalabuttskinspecialist" target="_blank" class="text-3xl hover:scale-110 transition-transform"><i class="ph-fill ph-facebook-logo"></i></a>
+                <a href="mailto:drghazalabuttskinspecialist@gmail.com" class="text-3xl hover:scale-110 transition-transform"><i class="ph-fill ph-envelope"></i></a>
+                <a href="https://wa.me/923265921149" target="_blank" class="text-3xl hover:scale-110 transition-transform"><i class="ph-fill ph-whatsapp-logo"></i></a>
+            </div>
+            <p class="text-[10px] text-white/40 uppercase tracking-[0.4em]">Science Meets Beauty • DHA Lahore</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+    <script>
+        window.addEventListener('load', () => { document.body.classList.add('loaded'); });
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            const menuBtn = document.getElementById('menu-btn');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeBtn = document.getElementById('close-btn');
+            let isMenuOpen = false;
+
+            const toggleMenu = () => {
+                isMenuOpen = !isMenuOpen;
+                document.body.classList.toggle('menu-open');
+                menuIcon.className = isMenuOpen ? 'ph ph-x text-4xl transition-transform duration-300' : 'ph ph-list text-4xl transition-transform duration-300';
+            };
+
+            menuBtn.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+            
+            // Close menu on link click
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) { navbar.classList.add('nav-scrolled'); navbar.classList.remove('nav-transparent'); }
+                else { navbar.classList.add('nav-transparent'); navbar.classList.remove('nav-scrolled'); }
+            });
+
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    // Close all
+                    document.querySelectorAll('.faq-item').forEach(el => {
+                        el.classList.remove('active');
+                        el.querySelector('i').classList.replace('ph-minus', 'ph-plus');
+                    });
+                    // Open clicked if it wasn't already active
+                    if (!isActive) {
+                        item.classList.add('active');
+                        item.querySelector('i').classList.replace('ph-plus', 'ph-minus');
+                    }
+                });
+            });
+
+            // Initialize GSAP properly
+            const initGSAP = () => {
+                if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                    gsap.registerPlugin(ScrollTrigger);
+                    gsap.from(".hero-anim", { y: 30, opacity: 0, duration: 1.2, stagger: 0.15, ease: "power3.out" });
+                    ScrollTrigger.batch(".reveal-on-scroll", { start: "top 90%", onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, duration: 1, stagger: 0.15 }) });
+                } else {
+                    setTimeout(initGSAP, 100);
+                }
+            };
+            initGSAP();
+
+            const statusVal = document.getElementById('status-val');
+            // Assuming Lahore clinic hours are roughly 11 AM to 9 PM
+            const hour = new Date().getHours();
+            if (hour >= 11 && hour < 21) { statusVal.innerText = "OPEN"; statusVal.style.color = "#008F53"; }
+            else { statusVal.innerText = "CLOSED"; statusVal.style.color = "#ff4d4d"; }
+
+            // SWIPE & AUTO FLOW LOGIC
+            const track = document.getElementById('marqueeTrack');
+            const container = document.getElementById('marqueeContainer');
+            if (track && container) {
+                let x = 0;
+                let isPaused = false;
+                let startX;
+                
+                const clone = track.innerHTML;
+                track.innerHTML += clone + clone;
+
+                function scroll() {
+                    if (!isPaused) {
+                        x -= 0.8;
+                        if (Math.abs(x) >= track.scrollWidth / 3) x = 0;
+                        track.style.transform = `translateX(${x}px)`;
+                    }
+                    requestAnimationFrame(scroll);
+                }
+                scroll();
+
+                container.addEventListener('mousedown', (e) => { isPaused = true; startX = e.pageX; });
+                container.addEventListener('touchstart', (e) => { isPaused = true; startX = e.touches[0].pageX; });
+                container.addEventListener('mouseup', () => isPaused = false);
+                container.addEventListener('touchend', () => isPaused = false);
+                container.addEventListener('mouseleave', () => isPaused = false);
+                
+                container.addEventListener('mousemove', (e) => {
+                    if (!isPaused) return;
+                    const walk = (e.pageX - startX) * 2;
+                    track.style.transform = `translateX(${x + walk}px)`;
+                });
+                container.addEventListener('touchmove', (e) => {
+                    if (!isPaused) return;
+                    const walk = (e.touches[0].pageX - startX) * 2;
+                    track.style.transform = `translateX(${x + walk}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
